@@ -1,0 +1,11 @@
+Best model (selected by validation MSE): Gradient Boosting Regressor
+Test MSE: 0.3239
+Test MAE: 0.4088
+Test R2: 0.4978
+
+Validation metrics for all candidate models:
+  Linear Regression: MSE=0.4925, MAE=0.5282, R2=0.1929
+  Ridge: MSE=0.4926, MAE=0.5289, R2=0.1927
+  Lasso: MSE=0.4975, MAE=0.5338, R2=0.1847
+  Random Forest Regressor: MSE=0.3010, MAE=0.3977, R2=0.5067
+  Gradient Boosting Regressor: MSE=0.2948, MAE=0.3946, R2=0.5169

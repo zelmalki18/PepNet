@@ -84,12 +84,21 @@ or run interactively with [`notebooks/02_ViT_Tuning.ipynb`](notebooks/02_ViT_Tun
 ## Results
 
 Selected metrics from our training runs (see [`results/`](results/) for the full predictions
-and plots):
+and plots). All three models predict `log Papp` permeability from a strict 80/10/10
+train/validation/test split, with hyperparameters selected on the validation set only and
+all metrics below reported on the held-out test set:
 
-| Model  | Test MSE | Notes |
-|--------|----------|-------|
-| PepNet (CNN) | 0.540 | 76.2% of predictions within 15% of the true value |
-| ViT (fine-tuned) | 0.515 | |
+| Model | Test MSE | Test MAE | Test R² | Accuracy (within 15%) |
+|-------|----------|----------|---------|------------------------|
+| Baseline (Gradient Boosting on RDKit descriptors) | 0.324 | 0.409 | 0.498 | — |
+| PepNet (CNN on 2D depictions) | 0.457 | — | — | 84.2% |
+| ViT (fine-tuned `vit-base-patch16-224-in21k`) | 0.653 | — | — | 72.2% |
+
+Note: the descriptor-based baseline currently uses its own train/val/test split (see
+[`scripts/07_Baseline.py`](scripts/07_Baseline.py)) rather than the exact same held-out
+peptides as PepNet/ViT, so its numbers are directionally comparable but not a perfectly
+matched head-to-head comparison yet — unifying the split across all models is an open
+item (see [`results/`](results/) for details on each model's own evaluation set).
 
 Training curves and prediction scatter plots are available in [`results/plots/`](results/plots/).
 

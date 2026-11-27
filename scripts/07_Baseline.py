@@ -72,6 +72,7 @@ models = {
 
 # Initialize a dictionary to store results
 results = {}
+fitted_models = {}
 
 # Train and evaluate each model
 for name, model in models.items():
@@ -84,15 +85,17 @@ for name, model in models.items():
     else:
         best_model = model
         best_model.fit(X_train, y_train)  # Fit the model if no hyperparameter tuning is needed
-    
+
+    fitted_models[name] = best_model
+
     # Predict on validation set
     y_val_pred = best_model.predict(X_val)
-    
+
     # Calculate metrics
     mse = mean_squared_error(y_val, y_val_pred)
     mae = mean_absolute_error(y_val, y_val_pred)
     r2 = r2_score(y_val, y_val_pred)
-    
+
     # Store the results
     results[name] = {"MSE": mse, "MAE": mae, "R2": r2}
 
@@ -104,16 +107,32 @@ for name, metrics in results.items():
     print(f"  R2: {metrics['R2']}")
     print()
 
-# Evaluate the best model on the test set
-# Retrieve the best fitted model from the grid search
-best_model = grid_search.best_estimator_
+# Select the model with the lowest validation MSE across ALL candidates (not just
+# whichever model happened to be fit last in the dict), then evaluate it once on
+# the held-out test set.
+best_name = min(results, key=lambda n: results[n]["MSE"])
+best_model = fitted_models[best_name]
 y_test_pred = best_model.predict(X_test)
 test_mse = mean_squared_error(y_test, y_test_pred)
 test_mae = mean_absolute_error(y_test, y_test_pred)
 test_r2 = r2_score(y_test, y_test_pred)
 
+print(f"Best model by validation MSE: {best_name}")
 print("Test set evaluation (Best Model):")
 print(f"  MSE: {test_mse}")
 print(f"  MAE: {test_mae}")
 print(f"  R2: {test_r2}")
+
+with open('../results/metrics_Baseline.txt', 'w') as f:
+    f.write(f"Best model (selected by validation MSE): {best_name}\n")
+    f.write(f"Test MSE: {test_mse:.4f}\n")
+    f.write(f"Test MAE: {test_mae:.4f}\n")
+    f.write(f"Test R2: {test_r2:.4f}\n\n")
+    f.write("Validation metrics for all candidate models:\n")
+    for name, metrics in results.items():
+        f.write(f"  {name}: MSE={metrics['MSE']:.4f}, MAE={metrics['MAE']:.4f}, R2={metrics['R2']:.4f}\n")
+
+pd.DataFrame({"True Values": y_test, "Predicted Values": y_test_pred}).to_csv(
+    '../results/predictions_Baseline.csv', index=False
+)
 
