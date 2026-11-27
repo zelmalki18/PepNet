@@ -1,20 +1,29 @@
 import pandas as pd
 import numpy as np
-from sklearn.model_selection import train_test_split, GridSearchCV
+from sklearn.model_selection import GridSearchCV
 from sklearn.linear_model import LinearRegression, Ridge, Lasso
 from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
 from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
 from sklearn.preprocessing import StandardScaler
-import os
 
 # Import data
 df = pd.read_csv('../data/cycpeptdb_clean.csv', header=0)
 filtered_df = df[df['Permeability'] != -10]
 
+# Use the canonical train/val/test split (data/split_assignment.csv, written by
+# 00_Split_Assignment.py) so the descriptor baseline is evaluated on the exact
+# same held-out peptides as PepNet and ViT, not an independently-drawn split.
+split_df = pd.read_csv('../data/split_assignment.csv')[['ID', 'split']]
+filtered_df = filtered_df.merge(split_df, on='ID', how='inner')
+assert len(filtered_df) == len(split_df), (
+    "cycpeptdb_clean.csv and split_assignment.csv disagree on which peptides have "
+    "Permeability != -10 - rerun 00_Split_Assignment.py"
+)
+
 # Select the desired columns
 columns = ['TPSA',
            'MolWt',
-           'NumHAcceptors', 
+           'NumHAcceptors',
            'NumHDonors',
            'NumRotatableBonds',
            'MaxPartialCharge',
@@ -31,10 +40,12 @@ columns = ['TPSA',
 X = filtered_df[columns].values
 X = np.hstack((X, np.ones((X.shape[0], 1))))  # Add a column of ones for the bias term
 y = filtered_df['Permeability'].values
+split = filtered_df['split'].values
 
-# Split the data into train, validation, and test sets
-X_train, X_temp, y_train, y_temp = train_test_split(X, y, test_size=0.7, random_state=42)
-X_val, X_test, y_val, y_test = train_test_split(X_temp, y_temp, test_size=0.5, random_state=42)
+# Split the data into train, validation, and test sets using the canonical assignment
+X_train, y_train = X[split == 'train'], y[split == 'train']
+X_val, y_val = X[split == 'val'], y[split == 'val']
+X_test, y_test = X[split == 'test'], y[split == 'test']
 
 # Standardize the features
 scaler = StandardScaler()

@@ -6,16 +6,16 @@ each peptide's original image and its augmented copy carry the same label and ar
 correlated, so if they land on opposite sides of a random split, the model is effectively
 evaluated on near-duplicates of what it trained on, inflating validation/test performance.
 Splitting by peptide first guarantees a peptide's images (original + augmented) always stay
-together on one side of the split.'''
+together on one side of the split.
+
+The split membership itself is read from data/split_assignment.csv (written by
+00_Split_Assignment.py) rather than recomputed here, so this script, the descriptor
+baseline, and the GNN all evaluate on the exact same held-out peptides.'''
 
 import h5py
 import numpy as np
+import pandas as pd
 from torchvision import transforms
-
-SEED = 69
-TRAIN_FRAC = 0.8
-VAL_FRAC = 0.1
-# The remainder (1 - TRAIN_FRAC - VAL_FRAC) goes to the test split.
 
 # Define the data augmentation transformations
 data_transforms = transforms.Compose([
@@ -34,16 +34,17 @@ with h5py.File(hdf5_file_path, 'r') as f:
     images = np.array(f['images'][:]).astype(np.uint8)
     labels = np.array(f['permeability'][:])
 
-# Split peptides into train/val/test *before* augmenting.
-rng = np.random.default_rng(SEED)
-indices = rng.permutation(len(images))
+# Split peptides into train/val/test *before* augmenting, using the canonical
+# assignment so every script in the repo agrees on which peptides are held out.
+split_df = pd.read_csv('../data/split_assignment.csv')
+assert len(split_df) == len(images), (
+    "split_assignment.csv doesn't match PepNet_data.h5 - rerun 00_Split_Assignment.py "
+    "and 03_PepNet_DataGenerator.py from the same data/cycpeptdb_clean.csv"
+)
 
-n_train = int(len(indices) * TRAIN_FRAC)
-n_val = int(len(indices) * VAL_FRAC)
-
-train_idx = indices[:n_train]
-val_idx = indices[n_train:n_train + n_val]
-test_idx = indices[n_train + n_val:]
+train_idx = split_df.index[split_df['split'] == 'train'].to_numpy()
+val_idx = split_df.index[split_df['split'] == 'val'].to_numpy()
+test_idx = split_df.index[split_df['split'] == 'test'].to_numpy()
 
 
 def save_split(path, split_images, split_labels):

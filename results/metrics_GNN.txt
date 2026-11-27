@@ -1,0 +1,6 @@
+Best hyperparameters: {'hidden_dim': 64, 'num_layers': 3, 'learning_rate': 0.001, 'batch_size': 64, 'epochs': 60}
+Validation MSE: 0.2782
+Test MSE: 0.2835
+Test MAE: 0.4061
+Test R2: 0.5540
+Test accuracy (within 15%): 90.17%
