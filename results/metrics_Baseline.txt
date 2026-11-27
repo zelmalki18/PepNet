@@ -1,11 +1,12 @@
-Best model (selected by validation MSE): Random Forest Regressor
-Test MSE: 0.2395
-Test MAE: 0.3688
-Test R2: 0.6233
+Best model (selected by validation MSE): Gradient Boosting Regressor
+Test MSE: 0.2139
+Test MAE: 0.3516
+Test R2: 0.6636
+Test accuracy (within 15%): 94.31%
 
 Validation metrics for all candidate models:
-  Linear Regression: MSE=0.4322, MAE=0.5185, R2=0.2417
-  Ridge: MSE=0.4298, MAE=0.5209, R2=0.2459
-  Lasso: MSE=0.5706, MAE=0.5860, R2=-0.0011
-  Random Forest Regressor: MSE=0.2201, MAE=0.3464, R2=0.6137
-  Gradient Boosting Regressor: MSE=0.4020, MAE=0.4982, R2=0.2948
+  Linear Regression: MSE=0.4326, MAE=0.5129, R2=0.2410
+  Ridge: MSE=0.4256, MAE=0.5173, R2=0.2532
+  Lasso: MSE=0.4334, MAE=0.5257, R2=0.2395
+  Random Forest Regressor: MSE=0.2033, MAE=0.3301, R2=0.6432
+  Gradient Boosting Regressor: MSE=0.1966, MAE=0.3300, R2=0.6551

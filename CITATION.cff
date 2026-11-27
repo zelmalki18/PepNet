@@ -7,3 +7,21 @@ authors:
   - name: "Lennard Reihs"
 version: 0.1.0
 url: "https://github.com/zelmalki18/PepNet"
+references:
+  - type: article
+    title: "CycPeptMPDB: A Comprehensive Database of Membrane Permeability of Cyclic Peptides"
+    authors:
+      - name: "Jianan Li"
+      - name: "Keisuke Yanagisawa"
+      - name: "Masatake Sugita"
+      - name: "Takuya Fujie"
+      - name: "Masahito Ohue"
+      - name: "Yutaka Akiyama"
+    journal: "Journal of Chemical Information and Modeling"
+    year: 2023
+    volume: 63
+    issue: 7
+    start: "2240"
+    end: "2250"
+    doi: "10.1021/acs.jcim.2c01573"
+    notes: "Source of the training data used throughout this repository."

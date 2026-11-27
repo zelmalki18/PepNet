@@ -1,0 +1,32 @@
+
+=== Feature set A_handpicked (99 features) ===
+  Random Forest: val MSE=0.2186, best params={'max_depth': 20, 'max_features': None, 'n_estimators': 200}
+  Gradient Boosting: val MSE=0.2351, best params={'learning_rate': 0.1, 'max_depth': 5, 'n_estimators': 200}
+  -> best: Random Forest (val MSE=0.2186) | test MSE=0.2384 MAE=0.3635 R2=0.6250 acc(15%)=92.76%
+
+=== Feature set B_plus_chameleonic (106 features) ===
+  Random Forest: val MSE=0.2038, best params={'max_depth': 20, 'max_features': 'sqrt', 'n_estimators': 200}
+  Gradient Boosting: val MSE=0.2027, best params={'learning_rate': 0.1, 'max_depth': 5, 'n_estimators': 200}
+  -> best: Gradient Boosting (val MSE=0.2027) | test MSE=0.2058 MAE=0.3487 R2=0.6763 acc(15%)=95.08%
+
+=== Feature set C_full (215 features) ===
+  Random Forest: val MSE=0.2062, best params={'max_depth': 20, 'max_features': None, 'n_estimators': 200}
+  Gradient Boosting: val MSE=0.1945, best params={'learning_rate': 0.1, 'max_depth': 5, 'n_estimators': 200}
+  -> best: Gradient Boosting (val MSE=0.1945) | test MSE=0.1997 MAE=0.3391 R2=0.6859 acc(15%)=93.66%
+
+  Top 15 feature importances (full model):
+    MolLogP: 0.1807
+    H2O_3DPSA: 0.0503
+    PC2: 0.0400
+    BCUT2D_CHGLO: 0.0340
+    PEOE_VSA6: 0.0335
+    MinPartialCharge: 0.0307
+    fr_Al_OH: 0.0297
+    fr_Ndealkylation1: 0.0271
+    BalabanJ: 0.0227
+    CHCl3_3DPSA: 0.0220
+    MinAbsEStateIndex: 0.0218
+    BCUT2D_MRLOW: 0.0207
+    VSA_EState2: 0.0203
+    EState_VSA10: 0.0201
+    qed: 0.0172
