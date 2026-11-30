@@ -20,6 +20,9 @@ data/*
 results/Models/
 *.h5
 
+# Local-only notes (detailed analysis/discussion; README keeps just the metrics)
+ANALYSIS.md
+
 # OS
 .DS_Store
 Thumbs.db
